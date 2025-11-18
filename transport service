@@ -1,0 +1,383 @@
+car-transport-service/
+├── index.html          # The main structure (HTML)
+├── style.css           # The main styling (CSS)
+├── script.js           # Interactive functionality (JavaScript)
+└── assets/
+    ├── images/         # Place all your car/truck/route photos here
+    └── favicon.ico
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beginner Car Transport | Easy Shipping Quote</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">RoadRunner Transport 🚚</div>
+            <ul>
+                <li><a href="#quote">Get Quote</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#how-it-works">How It Works</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="quote" class="hero">
+            <h1>Ship Your Car, Stress-Free.</h1>
+            <p>Instant, transparent quotes for reliable vehicle transport.</p>
+            
+            <div class="quote-form-container">
+                <h2>Quick Quote</h2>
+                <form id="transport-quote-form">
+                    <div class="form-group">
+                        <label for="origin-zip">Origin ZIP Code:</label>
+                        <input type="text" id="origin-zip" required placeholder="e.g., 90210">
+                    </div>
+                    <div class="form-group">
+                        <label for="dest-zip">Destination ZIP Code:</label>
+                        <input type="text" id="dest-zip" required placeholder="e.g., 33139">
+                    </div>
+                    <div class="form-group">
+                        <label for="car-make">Vehicle Make:</label>
+                        <select id="car-make" required>
+                            <option value="">Select Make</option>
+                            <option value="Toyota">Toyota</option>
+                            <option value="Honda">Honda</option>
+                            <option value="Ford">Ford</option>
+                            </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="transport-type">Transport Type:</label>
+                        <select id="transport-type" required>
+                            <option value="Open">Open Carrier (Cheaper)</option>
+                            <option value="Enclosed">Enclosed Carrier (More Protection)</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="cta-button">Calculate My Quote</button>
+                </form>
+                <div id="quote-result" class="result-box hidden">
+                    </div>
+            </div>
+        </section>
+
+        <section id="how-it-works" class="info-section">
+            <h2>3 Simple Steps</h2>
+            <div class="steps-container">
+                <div class="step">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>1. Get Quote</h3>
+                    <p>Enter ZIP codes and car details for an instant estimate.</p>
+                </div>
+                <div class="step">
+                    <i class="fas fa-calendar-check"></i>
+                    <h3>2. Book & Schedule</h3>
+                    <p>Confirm your transport type and pickup date online.</p>
+                </div>
+                <div class="step">
+                    <i class="fas fa-car-side"></i>
+                    <h3>3. Delivery</h3>
+                    <p>Your vehicle is picked up and delivered safely to your destination.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="services-section">
+            <h2>Our Services</h2>
+            <div class="service-card">Open Transport </div>
+            <div class="service-card">Enclosed Transport </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 RoadRunner Transport. Open Source Project.</p>
+        <div class="social-links">
+            <a href="#" target="_blank"><i class="fab fa-github"></i></a>
+            </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+/* Base Styles */
+:root {
+    --primary-color: #007BFF; /* Blue */
+    --secondary-color: #28a745; /* Green */
+    --background-color: #f8f9fa; /* Light Gray */
+    --text-color: #343a40; /* Dark Gray */
+    --white: #ffffff;
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: sans-serif;
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--background-color);
+}
+
+/* Header & Navigation */
+header {
+    background: var(--white);
+    box-shadow: var(--shadow);
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: var(--text-color);
+    padding: 0 1rem;
+    transition: color 0.3s;
+}
+
+nav ul li a:hover {
+    color: var(--primary-color);
+}
+
+/* Main Layout */
+main section {
+    padding: 4rem 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+/* Hero Section (Quote Form) */
+.hero {
+    background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9)), url(./assets/images/hero-car.jpg) no-repeat center center/cover;
+    padding: 6rem 5%;
+}
+
+.quote-form-container {
+    background: var(--white);
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+    max-width: 500px;
+    margin: 2rem auto 0;
+    text-align: left;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+}
+
+.form-group input, .form-group select {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+.cta-button {
+    background: var(--secondary-color);
+    color: var(--white);
+    border: none;
+    padding: 1rem 1.5rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    width: 100%;
+    transition: background 0.3s;
+}
+
+.cta-button:hover {
+    background: #218838; /* Darker Green */
+}
+
+.result-box {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    border: 1px solid var(--primary-color);
+    border-radius: 4px;
+    background: #e6f2ff; /* Light blue background for results */
+    font-weight: bold;
+}
+
+.hidden {
+    display: none;
+}
+
+/* How It Works Section */
+#how-it-works {
+    background-color: #e9ecef; /* Slightly darker background */
+}
+
+.steps-container {
+    display: flex;
+    justify-content: space-around;
+    gap: 20px;
+    margin-top: 2rem;
+}
+
+.step {
+    flex: 1;
+    padding: 1.5rem;
+    background: var(--white);
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+}
+
+.step i {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+/* Footer */
+footer {
+    background: var(--text-color);
+    color: var(--white);
+    padding: 2rem 5%;
+    text-align: center;
+}
+
+.social-links a {
+    color: var(--white);
+    font-size: 1.5rem;
+    margin: 0 0.5rem;
+    transition: color 0.3s;
+}
+
+.social-links a:hover {
+    color: var(--primary-color);
+}
+
+
+/* --- Responsiveness (Feature opportunity!) --- */
+@media (max-width: 768px) {
+    nav ul {
+        display: none; /* Mobile Menu toggle feature needed */
+    }
+    .steps-container {
+        flex-direction: column;
+    }
+} 
+
+document.addEventListener('DOMContentLoaded', () => {
+    const form = document.getElementById('transport-quote-form');
+    const resultBox = document.getElementById('quote-result');
+
+    form.addEventListener('submit', function(event) {
+        event.preventDefault(); // Stop the default form submission
+
+        // 1. Get Form Values
+        const originZip = document.getElementById('origin-zip').value.trim();
+        const destZip = document.getElementById('dest-zip').value.trim();
+        const carMake = document.getElementById('car-make').value;
+        const transportType = document.getElementById('transport-type').value;
+
+        // Simple validation
+        if (!originZip || !destZip || !carMake) {
+            resultBox.innerHTML = "<p class='error'>Please fill out all required fields.</p>";
+            resultBox.classList.remove('hidden');
+            return;
+        }
+
+        // 2. Simulated Quote Calculation Logic
+        // **********************************************
+        // This is where contributors can add REAL features!
+        // **********************************************
+        
+        let basePrice = 500;
+        
+        // ** Distance Simulation **
+        // In a real app, this would use a mapping API (like Google Maps API)
+        const distanceFactor = Math.abs(parseInt(originZip.slice(0, 3)) - parseInt(destZip.slice(0, 3)));
+        basePrice += distanceFactor * 25; // Simple heuristic
+
+        // ** Vehicle Type Adjustment **
+        if (carMake === 'Ford') { 
+            basePrice += 100; // Assume Fords are slightly bigger/heavier for demo
+        }
+        
+        // ** Transport Type Adjustment **
+        let transportSurcharge = 0;
+        if (transportType === 'Enclosed') {
+            transportSurcharge = 500; // Enclosed is more expensive
+        }
+        
+        const finalQuote = basePrice + transportSurcharge;
+
+        // 3. Display Result
+        resultBox.innerHTML = `
+            <h3>Your Estimated Quote:</h3>
+            <p class="quote-price">
+                <span style="font-size: 2rem; color: var(--secondary-color);">$${finalQuote.toLocaleString()}</span>
+                <span style="font-size: 0.9rem;">(USD)</span>
+            </p>
+            <p style="font-size: 0.9rem;">Type: ${transportType} | Vehicle: ${carMake}</p>
+            <p style="margin-top: 10px;">*This is an estimate. Final price may vary.</p>
+        `;
+        resultBox.classList.remove('hidden');
+    });
+});
+
+Open Contribution Areas
+This template provides a solid foundation. Here are some beginner-friendly and advanced features contributors could work on:
+
+🌟 Design & Feature Contributions (HTML/CSS)
+Responsive Menu: Implement a responsive toggle menu for the navigation bar using CSS media queries and basic JavaScript.
+
+Aesthetics: Refine colors, fonts, and spacing. Implement a custom font from Google Fonts.
+
+Testimonials/Reviews: Add a dedicated section for customer reviews with simple cards.
+
+CSS Animations: Add subtle CSS transitions or animations to the CTA button and the result box.
+
+💡 Functionality Contributions (JavaScript)
+Advanced Quote Logic: Create a more realistic (simulated) pricing function that accounts for seasons, time of year, or vehicle size/year.
+
+Input Masking: Use JavaScript to ensure ZIP code fields only accept 5 digits.
+
+Car Model Selector: Dynamically populate a Car Model dropdown based on the selected Car Make.
+
+Local Storage: Use localStorage to save the user's last quote.
+
+🗺️ Future Integrations (Intermediate/Advanced)
+Real-time Map Integration: Integrate a library like Leaflet.js or a simple Google Maps embed to visually show the route between the two ZIP codes.
+
+Form Submission: Implement a basic form submission endpoint (e.g., using Netlify Forms or a simple backend) to capture leads.
+
+Accessibility (A11y): Ensure all form inputs have correct aria-labels and keyboard navigation is smooth.
